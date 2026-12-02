@@ -8,7 +8,7 @@ import jakarta.persistence.Table;
 
 @Entity 
 @Table(name = "books") 
-public class book {
+public class Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) 
@@ -31,6 +31,14 @@ public class book {
 
     }
 
+    public Long getId(){
+        return id;
+    }
+
+    public void setId(Long id){
+        this.id = id;
+    }
+
     public String getTitle(){
         return title;
     }
@@ -39,7 +47,7 @@ public class book {
         this.title = title;
     }
 
-    public String author(){
+    public String getAuthor(){
         return author;
     }
 
@@ -63,7 +71,7 @@ public class book {
         this.publishedYear = publishedYear;
     }
 
-    public boolean getIsAvailable(){
+    public boolean isAvailable(){
         return isAvailable;
     }
 

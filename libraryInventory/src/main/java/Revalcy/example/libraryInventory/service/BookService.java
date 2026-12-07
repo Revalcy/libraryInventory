@@ -28,4 +28,27 @@ public class BookService {
     public Book getBookById(Long id){
         return bookRepository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
     }
+
+    public Book createBook(Book book){
+        Book newBook = bookRepository.save(book);
+        return newBook;
+    }
+
+    public Book updateBook(Long id, Book incomingBookData){
+        Book updateBook = getBookById(id);
+        updateBook.setTitle(incomingBookData.getTitle());
+        updateBook.setAuthor(incomingBookData.getAuthor());
+        updateBook.setIsbn(incomingBookData.getIsbn());
+        updateBook.setPublishedYear(incomingBookData.getPublishedYear());
+        updateBook.setIsAvailable(incomingBookData.isAvailable());
+
+        return bookRepository.save(updateBook);
+    }
+
+    public void deleteBook(Long id){
+        if(!bookRepository.existsById(id)){
+            throw new BookNotFoundException(id);
+        }
+        bookRepository.deleteById(id);
+    }
 }

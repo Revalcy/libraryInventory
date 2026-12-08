@@ -1,0 +1,71 @@
+### 1. Create a Book (POST - 201 Created) 
+POST http://localhost:8080/books 
+Content-Type: application/json 
+
+{ 
+    "title": "Clean Code", 
+    "author": "Robert C. Martin", 
+    "isbn": 9780132350884, 
+    "publishedYear": 2008, 
+    "isAvailable": true 
+} 
+
+### 2. Create a Second Book (POST - 201 Created) 
+POST http://localhost:8080/books 
+Content-Type: application/json 
+
+{ 
+    "title": "Effective Java", 
+    "author": "Joshua Bloch", 
+    "isbn": 9780134685991, 
+    "publishedYear": 2018, 
+    "isAvailable": false 
+} 
+
+### 3. Test Validation Failure (POST - 400 Bad Request) 
+POST http://localhost:8080/books 
+Content-Type: application/json 
+
+{ 
+    "title": "", 
+    "author": "", 
+    "isbn": null, 
+    "publishedYear": 500, 
+    "isAvailable": true 
+} 
+
+### 4. Test Malformed JSON (POST - 400 Bad Request) 
+POST http://localhost:8080/books 
+Content-Type: application/json 
+
+{ 
+    "title": "Broken JSON", 
+    "publishedYear": "not-a-number" 
+} 
+
+### 5. Get All Books (GET - 200 OK) 
+GET http://localhost:8080/books 
+
+### 6. Filter Books by Availability (GET - 200 OK) 
+GET http://localhost:8080/books?isAvailable=true 
+
+### 7. Get Book by ID (GET - 200 OK) 
+GET http://localhost:8080/books/1 
+
+### 8. Test Non-Existent Book (GET - 404 Not Found) 
+GET http://localhost:8080/books/999 
+
+### 9. Update a Book (PUT - 200 OK) 
+PUT http://localhost:8080/books/1 
+Content-Type: application/json 
+
+{ 
+    "title": "Clean Code (Updated Edition)", 
+    "author": "Robert C. Martin", 
+    "isbn": 9780132350884, 
+    "publishedYear": 2008, 
+    "isAvailable": false 
+} 
+
+### 10. Delete a Book (DELETE - 204 No Content) 
+DELETE http://localhost:8080/books/1

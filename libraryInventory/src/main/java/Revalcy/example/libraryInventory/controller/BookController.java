@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import Revalcy.example.libraryInventory.dto.CreateBookRequestDTO;
+import Revalcy.example.libraryInventory.dto.UpdateBookRequestDTO;
 import Revalcy.example.libraryInventory.model.Book;
 import Revalcy.example.libraryInventory.service.BookService;
 import jakarta.validation.Valid;
@@ -47,8 +48,8 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Book> updateBook(@PathVariable Long id, @RequestBody Book book){
-        Book updateBook = bookService.updateBook(id, book);
+    public ResponseEntity<Book> updateBook(@PathVariable Long id, @Valid @RequestBody UpdateBookRequestDTO dto){
+        Book updateBook = bookService.updateBook(id, dto);
         return ResponseEntity.ok(updateBook);
     }
 

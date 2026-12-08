@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import Revalcy.example.libraryInventory.dto.UpdateBookRequestDTO;
 import Revalcy.example.libraryInventory.exception.BookNotFoundException;
 import Revalcy.example.libraryInventory.model.Book;
 import Revalcy.example.libraryInventory.repository.BookRepository;
@@ -34,13 +35,13 @@ public class BookService {
         return newBook;
     }
 
-    public Book updateBook(Long id, Book incomingBookData){
+    public Book updateBook(Long id, UpdateBookRequestDTO dto){
         Book updateBook = getBookById(id);
-        updateBook.setTitle(incomingBookData.getTitle());
-        updateBook.setAuthor(incomingBookData.getAuthor());
-        updateBook.setIsbn(incomingBookData.getIsbn());
-        updateBook.setPublishedYear(incomingBookData.getPublishedYear());
-        updateBook.setIsAvailable(incomingBookData.isAvailable());
+        updateBook.setTitle(dto.getTitle());
+        updateBook.setAuthor(dto.getAuthor());
+        updateBook.setIsbn(dto.getIsbn());
+        updateBook.setPublishedYear(dto.getPublishedYear());
+        updateBook.setIsAvailable(dto.isAvailable());
 
         return bookRepository.save(updateBook);
     }

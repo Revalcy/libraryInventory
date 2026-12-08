@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Library</title>
+  </head>
+  <body>
+    <h1>Library Management</h1>
+
+    <form id="book-form">
+      <div>
+        <label for="title-input">Title</label>
+        <input
+          type="text"
+          id="title-input"
+          name="title"
+          placeholder="Title..."
+          required
+        />
+      </div>
+      <div>
+        <label for="author-input">Author</label>
+        <input
+          type="text"
+          id="author-input"
+          name="author"
+          placeholder="Author..."
+          required
+        />
+      </div>
+      <div>
+        <label for="isbn-input">ISBN</label>
+        <input
+          type="text"
+          id="isbn-input"
+          name="isbn"
+          inputmode="numeric"
+          placeholder="ISBN..."
+          required
+        />
+      </div>
+      <div>
+        <label for="publishedYear-input">Published Year</label>
+        <input
+          type="number"
+          id="publishedYear-input"
+          name="publishedYear"
+          min="1000"
+          max="9999"
+          placeholder="Published Year..."
+          required
+        />
+      </div>
+      <div>
+        <label>
+          <input
+            type="checkbox"
+            id="isAvailable-input"
+            name="isAvailable"
+            checked
+          />
+          Available
+        </label>
+      </div>
+      <button type="submit">Add Book</button>
+    </form>
+
+    <hr />
+
+    <button type="button" id="load-btn">Load Books</button>
+    <ul id="book-list"></ul>
+
+    <script src="app.js"></script>
+  </body>
+</html>
